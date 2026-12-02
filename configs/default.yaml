@@ -1,0 +1,22 @@
+# Default configuration. Every field is validated by k3y_nids.config.Settings,
+# so a typo here fails fast instead of being silently ignored.
+#
+# Override without editing this file:
+#   env var : K3Y_NIDS__GPU__MIXED_PRECISION=false
+#   CLI     : k3y-nids config --set gpu.mixed_precision=false
+
+project_name: k3y-nids
+seed: 42
+log_level: INFO
+
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  processed_dir: data/processed
+  models_dir: models
+  reports_dir: reports
+
+gpu:
+  memory_growth: true    # don't grab all VRAM at start-up (Windows already uses ~1 GB)
+  memory_limit_mb: null  # hard cap instead of growth, e.g. 6144 on a shared GPU
+  mixed_precision: true  # float16 compute: ~2x throughput on the RTX 4060 (measured in Step 0)
